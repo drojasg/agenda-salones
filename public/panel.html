@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/est/estilos.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header><div class="wrap">
+  <h1 id="nombre">Agenda</h1>
+  <p class="sub" id="resumen">Cargando citas…</p>
+  <div class="bar">
+    <div class="seg"><button data-espera disabled id="vDia" type="button">Día</button><button data-espera disabled id="vSem" type="button">Semana</button></div>
+    <button data-espera disabled id="ant" type="button" aria-label="Anterior">‹</button>
+    <button data-espera disabled id="hoy" type="button">Hoy</button>
+    <button data-espera disabled id="sig" type="button" aria-label="Siguiente">›</button>
+    <input type="date" id="hoyIn" aria-label="Ir a fecha">
+    <span id="fecha"></span>
+    <button data-espera disabled class="nueva" id="nueva" type="button">+ Nueva cita</button>
+  </div>
+</div></header>
+<main><div class="wrap">
+  <div class="pasos" id="pasos" hidden><p id="pasosTxt"></p><button type="button" class="prim" id="pasosBtn">Abrir ajustes</button></div>
+  <p class="enlace" id="enlace" hidden>Tus clientes reservan en <a id="url" target="_blank" rel="noopener"></a><button type="button" id="copiar">Copiar enlace</button></p>
+  <p class="aviso"><span id="guardado">Conectando…</span>
+    <input id="busca" type="search" placeholder="Buscar cliente o teléfono" aria-label="Buscar cliente">
+    <button data-espera disabled id="ajustes" type="button">Ajustes</button>
+    <button id="salir" type="button">Salir</button>
+  </p>
+  <div id="res"></div>
+  <div class="leyenda" id="leyenda"></div>
+  <div class="scroll"><div id="cal" class="cal"></div></div>
+</div></main>
+
+<dialog id="dlg"><form id="frm" method="dialog">
+  <h2 id="dTit">Nueva cita</h2>
+  <span class="estado" id="dEst" hidden>Cita cancelada</span>
+  <div class="dos">
+    <label>Cliente<input id="fCli" required autocomplete="off"></label>
+    <label>Teléfono<input id="fTel" type="tel" autocomplete="off"></label>
+  </div>
+  <div class="dos">
+    <label>Servicio<select id="fSer"></select></label>
+    <label>Estilista<select id="fEst"></select></label>
+  </div>
+  <div class="tres">
+    <label>Fecha<input id="fFec" type="date" required></label>
+    <label>Hora<input id="fHor" type="time" step="300" required></label>
+    <label>Duración (min)<input id="fDur" type="number" min="5" step="5" required></label>
+  </div>
+  <label>Notas<textarea id="fNot"></textarea></label>
+  <p class="alerta" id="dAlerta" hidden></p>
+  <div class="acciones">
+    <button type="button" class="peligro izq" id="dBorrar" hidden>Eliminar</button>
+    <button type="button" class="peligro" id="dCancelar" hidden>Cancelar cita</button>
+    <button type="button" id="dCerrar">Cerrar</button>
+    <button type="submit" class="prim" id="dGuardar">Guardar</button>
+  </div>
+</form></dialog>
+
+<dialog id="dlgA"><form id="frmA" method="dialog">
+  <h2>Ajustes del salón</h2>
+  <label>Nombre del salón<input id="aNom" required maxlength="80"></label>
+  <div class="dos">
+    <label>Teléfono<input id="aTel" type="tel" maxlength="30"></label>
+    <label>Zona horaria<select id="aZona"></select></label>
+  </div>
+  <label>Dirección<input id="aDir" maxlength="200"></label>
+  <h3>Reservas en línea</h3>
+  <label class="casilla"><input type="checkbox" id="aLinea"> Recibir reservas de clientes</label>
+  <div class="dos">
+    <label>Anticipación mínima (min)<input id="aAnt" type="number" min="0" max="10080" required></label>
+    <label>Hasta cuántos días a futuro<input id="aMax" type="number" min="1" max="365" required></label>
+  </div>
+  <h3>Horario</h3>
+  <div class="dos">
+    <label>Abre<input id="aAbre" type="time" required></label>
+    <label>Cierra<input id="aCierra" type="time" required></label>
+  </div>
+  <div id="aDias" class="casillas" role="group" aria-label="Días que abre"></div>
+  <label>Días festivos o cerrados<span class="acciones" style="justify-content:flex-start"><input type="date" id="aCieF"><button type="button" id="aCieMas">Añadir</button></span></label>
+  <div id="aCie" class="casillas"></div>
+  <h3>Estilistas</h3>
+  <div class="lista" id="aEst"></div>
+  <button type="button" id="aEstMas">+ Añadir estilista</button>
+  <h3>Servicios (nombre, minutos y precio)</h3>
+  <p class="ayuda">El precio es opcional. Si lo pones, tus clientes lo ven al reservar.</p>
+  <div class="lista" id="aSer"></div>
+  <button type="button" id="aSerMas">+ Añadir servicio</button>
+  <details class="per"><summary>Cambiar contraseña</summary><div>
+    <label>Contraseña actual<input id="cAct" type="password" autocomplete="current-password"></label>
+    <label>Contraseña nueva (mínimo 8)<input id="cNue" type="password" autocomplete="new-password"></label>
+    <button type="button" id="cClave">Cambiar contraseña</button>
+  </div></details>
+  <p class="error" id="aErr" role="alert" hidden></p>
+  <div class="acciones">
+    <button type="button" id="aCerrar">Cerrar</button>
+    <button type="submit" class="prim">Guardar ajustes</button>
+  </div>
+</form></dialog>
+
+<div id="toast" role="status"><span id="tTxt"></span><button id="tDeshacer" type="button" hidden>Deshacer</button></div>
+<script type="module" src="/est/panel.js"></script>
+</body>
+</html>

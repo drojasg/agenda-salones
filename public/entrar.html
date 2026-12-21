@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda para salones</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/est/estilos.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header><div class="angosto"><h1>Agenda para salones</h1><p class="sub">Citas del día y reservas en línea.</p></div></header>
+<main><div class="angosto">
+  <form class="tarjeta" id="f">
+    <h2 id="tit">Entrar</h2>
+    <label data-reg hidden>Nombre del salón<input name="salon" maxlength="80" autocomplete="organization"></label>
+    <label>Correo<input name="correo" type="email" required autocomplete="username"></label>
+    <label>Contraseña<input name="clave" type="password" required autocomplete="current-password"></label>
+    <label data-reg hidden>Código de invitación<input name="codigo" autocomplete="off"></label>
+    <p class="error" id="err" role="alert" hidden></p>
+    <button class="prim" id="ok">Entrar</button>
+    <p class="ayuda" id="otro"></p>
+  </form>
+</div></main>
+<script type="module" src="/est/entrar.js"></script>
+</body>
+</html>
